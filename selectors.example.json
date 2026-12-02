@@ -1,0 +1,61 @@
+{
+  "_readme": [
+    "取值规格 spec：{ sel, mode, attr?, parse? }",
+    "  mode: text(默认) | attr | count | exists | pctOfParent | html",
+    "  parse: int | float（配合 text，从 '水分 35%' 这类文本里抠数字）",
+    "  sel 为 null 表示取容器自身（常用于读 data-* 属性）",
+    "plots/seeds/shop 的 idAttr/nameAttr 是「按名字定位元素」用的属性名，",
+    "跑 node src/index.js inspect 后，从 capture/*.json 的 repeated/buttons 里挑出来填。",
+    "actions: 每个动作怎么点。scope=plot 在地块内找按钮；seedItem/shopItem 按名字定位；page 全局。"
+  ],
+  "page": {
+    "coins": { "sel": "#TODO-coins", "mode": "text", "parse": "int" },
+    "water": { "sel": "#TODO-water", "mode": "text", "parse": "int" },
+    "weather": { "sel": "#TODO-weather", "mode": "text" }
+  },
+  "plots": {
+    "root": ".TODO-plot",
+    "idAttr": "data-plot",
+    "fields": {
+      "id": { "sel": null, "mode": "attr", "attr": "data-plot" },
+      "crop": { "sel": ".TODO-crop", "mode": "text" },
+      "stage": { "sel": null, "mode": "attr", "attr": "data-stage" },
+      "moisture": { "sel": ".TODO-moisture", "mode": "text", "parse": "int" },
+      "weeds": { "sel": ".TODO-weed", "mode": "count" },
+      "pests": { "sel": ".TODO-pest", "mode": "count" },
+      "progress": { "sel": ".TODO-progress", "mode": "pctOfParent" }
+    }
+  },
+  "seeds": {
+    "root": ".TODO-seed",
+    "nameAttr": "data-name",
+    "fields": {
+      "name": { "sel": null, "mode": "attr", "attr": "data-name" },
+      "qty": { "sel": ".TODO-qty", "mode": "text", "parse": "int" },
+      "value": { "sel": ".TODO-value", "mode": "text", "parse": "int" }
+    }
+  },
+  "shop": {
+    "root": ".TODO-shop",
+    "nameAttr": "data-name",
+    "fields": {
+      "name": { "sel": null, "mode": "attr", "attr": "data-name" },
+      "kind": { "sel": null, "mode": "attr", "attr": "data-kind" },
+      "price": { "sel": ".TODO-price", "mode": "text", "parse": "int" },
+      "stock": { "sel": ".TODO-stock", "mode": "text", "parse": "int" }
+    }
+  },
+  "daily": { "claimable": { "sel": "#TODO-claim:not([disabled])", "mode": "exists" } },
+  "actions": {
+    "harvest": { "scope": "plot", "sel": "button[data-act=harvest]" },
+    "clear": { "scope": "plot", "sel": "button[data-act=clear]" },
+    "water": { "scope": "plot", "sel": "button[data-act=water]" },
+    "rescueWater": { "scope": "plot", "sel": "button[data-act=water]" },
+    "weeder": { "scope": "plot", "sel": "button[data-act=weed]" },
+    "pesticide": { "scope": "plot", "sel": "button[data-act=pest]" },
+    "sow": { "scope": "plot", "sel": "button[data-act=sow]" },
+    "sellSeeds": { "scope": "seedItem", "sel": "button[data-act=sell]", "qtyInput": "input[name=qty]" },
+    "buySeeds": { "scope": "shopItem", "sel": "button[data-act=buy]", "qtyInput": "input[name=qty]" },
+    "claimDaily": { "scope": "page", "sel": "#TODO-claim" }
+  }
+}

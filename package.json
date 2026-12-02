@@ -1,0 +1,29 @@
+{
+  "name": "jidan-farm",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "鸡蛋社区工具箱：农场机器人 + 存档修改面板 + 社区每日签到/发帖攒经验",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/index.js run",
+    "once": "node src/index.js run --once",
+    "live": "node src/index.js run --live",
+    "login": "node src/index.js login",
+    "inspect": "node src/index.js inspect",
+    "status": "node src/index.js status",
+    "checkin": "node src/index.js checkin",
+    "levelup": "node src/index.js levelup",
+    "desktop": "node desktop/server.cjs --app",
+    "desktop:install": "node desktop/install.cjs",
+    "ext:reload:edge": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/reload-ext.ps1 -ProcName msedge -ExtUrl edge://extensions -TitleMark Microsoft",
+    "ext:reload:chrome": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/reload-ext.ps1 -ProcName chrome -ExtUrl chrome://extensions -TitleMark \"Google Chrome\"",
+    "ext:reload:quark": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/reload-ext.ps1 -ProcName quark -ExtUrl quark://extensions -TitleMark 夸克",
+    "test": "node --test test/rules.test.js test/rules-live.test.js test/merge-layer.test.mjs",
+    "editor:build": "node editor/build.cjs",
+    "editor:serve": "node editor/serve.cjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

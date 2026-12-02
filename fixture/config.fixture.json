@@ -1,0 +1,10 @@
+{
+  "baseUrl": "http://127.0.0.1:3999",
+  "farmPath": "/farm.html?tick=250&reset=1",
+  "storageState": "auth/fixture-state.json",
+  "channel": "msedge",
+  "headless": true,
+  "scanIntervalMs": 3000,
+  "pacing": { "minMs": 60, "maxMs": 140, "gapMinMs": 40, "gapMaxMs": 120 },
+  "rules": { "moistureLow": 35, "moistureCritical": 15, "maxActions": 30, "keepSeeds": 2 }
+}

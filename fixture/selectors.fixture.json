@@ -1,0 +1,52 @@
+{
+  "page": {
+    "coins": { "sel": "#coins", "mode": "text", "parse": "int" },
+    "water": { "sel": "#water", "mode": "text", "parse": "int" },
+    "weather": { "sel": "#weather", "mode": "text" }
+  },
+  "plots": {
+    "root": ".plot",
+    "idAttr": "data-plot",
+    "fields": {
+      "id": { "sel": null, "mode": "attr", "attr": "data-plot" },
+      "crop": { "sel": ".crop", "mode": "text" },
+      "stage": { "sel": null, "mode": "attr", "attr": "data-stage" },
+      "moisture": { "sel": ".moisture", "mode": "text", "parse": "int" },
+      "weeds": { "sel": ".weed", "mode": "count" },
+      "pests": { "sel": ".pest", "mode": "count" },
+      "progress": { "sel": ".bar > span", "mode": "pctOfParent" }
+    }
+  },
+  "seeds": {
+    "root": ".seed-item",
+    "nameAttr": "data-name",
+    "fields": {
+      "name": { "sel": null, "mode": "attr", "attr": "data-name" },
+      "qty": { "sel": ".qty", "mode": "text", "parse": "int" },
+      "value": { "sel": ".value", "mode": "text", "parse": "int" }
+    }
+  },
+  "shop": {
+    "root": ".shop-item",
+    "nameAttr": "data-name",
+    "fields": {
+      "name": { "sel": null, "mode": "attr", "attr": "data-name" },
+      "kind": { "sel": null, "mode": "attr", "attr": "data-kind" },
+      "price": { "sel": ".price", "mode": "text", "parse": "int" },
+      "stock": { "sel": ".stock", "mode": "text", "parse": "int" }
+    }
+  },
+  "daily": { "claimable": { "sel": "#daily-claim:not([disabled])", "mode": "exists" } },
+  "actions": {
+    "harvest": { "scope": "plot", "sel": "button[data-act=harvest]" },
+    "clear": { "scope": "plot", "sel": "button[data-act=clear]" },
+    "water": { "scope": "plot", "sel": "button[data-act=water]" },
+    "rescueWater": { "scope": "plot", "sel": "button[data-act=water]" },
+    "weeder": { "scope": "plot", "sel": "button[data-act=weed]" },
+    "pesticide": { "scope": "plot", "sel": "button[data-act=pest]" },
+    "sow": { "scope": "plot", "sel": "button[data-act=sow]" },
+    "sellSeeds": { "scope": "seedItem", "sel": "button[data-act=sell]", "qtyInput": "input[name=qty]" },
+    "buySeeds": { "scope": "shopItem", "sel": "button[data-act=buy]", "qtyInput": "input[name=qty]" },
+    "claimDaily": { "scope": "page", "sel": "#daily-claim" }
+  }
+}

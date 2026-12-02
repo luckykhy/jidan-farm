@@ -1,0 +1,73 @@
+DB 中 Write/Edit 记录: 12461
+项目相关: 339，去重后: 248（跳过非项目 12101，跳过报错操作 21）
+成功操作: 246，失败: 2
+还原文件数: 60
+
+=== 文件清单（操作次数 / 最终字节）===
+    1x       68B  .gitignore
+   13x    19074B  README.md
+    2x      686B  config.example.json
+    2x      681B  config.json
+    1x     5350B  desktop/install.cjs
+    3x     8186B  desktop/public/index.html
+    6x     7818B  desktop/server.cjs
+    1x    14553B  docs/DESIGN.md
+    1x     9612B  docs/sync-conflict-plan-client.md
+    1x    10593B  docs/sync-conflict-plan.md
+    3x     3727B  editor/README.md
+    2x      470B  editor/auto-extension/manifest.json
+    3x     1523B  editor/build.js
+    8x    11315B  editor/index.template.html
+   28x    34719B  editor/panel.js
+    1x      867B  editor/serve.js
+    2x     1695B  find-dialog.ps1
+    2x      368B  fixture/config.fixture.json
+    3x     5818B  fixture/farm.html
+    1x     2238B  fixture/selectors.fixture.json
+    1x      714B  fixture/serve.js
+    6x     1377B  package.json
+    2x      745B  scripts/analyze-probe.cjs
+    1x     2037B  scripts/click-card-reload.ps1
+    1x     1753B  scripts/click-reload.ps1
+    1x     1181B  scripts/close-farm-windows.ps1
+    1x      696B  scripts/debug-wins.ps1
+    1x     1636B  scripts/find-reload.ps1
+    4x     2729B  scripts/grab-farm-app.js
+    1x     1038B  scripts/list-tabs.ps1
+    5x     1961B  scripts/navigate-edge.ps1
+    1x      844B  scripts/patch-eset.cjs
+    1x     1303B  scripts/patch-flush.cjs
+    2x      901B  scripts/patch-live-flush.cjs
+    1x     1357B  scripts/patch-panel.cjs
+    1x     3242B  scripts/patch-tsgate.cjs
+    2x     4040B  scripts/reload-ext.ps1
+    1x      530B  scripts/scan.js
+    1x     2946B  scripts/seed-state.js
+    1x     1352B  scripts/select-ext-tab.ps1
+    1x      585B  scripts/spawn-probe.cjs
+    1x     2169B  scripts/test-points.js
+    8x     2430B  scripts/test-rank-final.js
+    2x     2506B  scripts/test-rank-sync.js
+    1x      802B  scripts/timing.js
+    1x     2933B  selectors.example.json
+    1x     2535B  src/act.js
+   11x     5222B  src/browser.js
+   18x    10727B  src/community.js
+    8x     9343B  src/heuristics.js
+   35x    10602B  src/index.js
+    3x     3836B  src/inspect.js
+   10x    14004B  src/live.js
+    1x      666B  src/log.js
+    3x     1486B  src/probe-community.js
+   10x     8868B  src/rules.js
+    3x     4459B  src/state.js
+    5x     5882B  test/merge-layer.test.mjs
+    4x     3850B  test/rules-live.test.js
+    1x     3497B  test/rules.test.js
+
+=== 失败明细 ===
+  desktop/server.cjs  old_string 未匹配  «  if (APP_MODE) {
+    openAppWindow();
+    // 应用窗口每 3s 发一次心跳»
+  editor/auto-extension/manifest.json  old_string 未匹配  «  "version": "1.1",
+  "description": "打开 https://101.42.5.19»

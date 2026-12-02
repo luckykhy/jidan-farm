@@ -1,0 +1,26 @@
+{
+  "baseUrl": "https://101.42.5.199:3012",
+  "farmPath": "/farm",
+  "driver": "live",
+  "clickMode": "click",
+  "credentials": { "username": "你的账号", "password": "你的密码" },
+  "storageState": "auth/state.json",
+  "channel": "msedge",
+  "headless": true,
+  "scanIntervalMs": 25000,
+  "navTimeoutMs": 30000,
+  "captureDir": "capture",
+  "pacing": { "minMs": 420, "maxMs": 1100, "gapMinMs": 250, "gapMaxMs": 900 },
+  "rules": {
+    "moistureLow": 50,
+    "moistureCritical": 20,
+    "maxActions": 30,
+    "keepSeeds": 2,
+    "harvestAll": true,
+    "harvestAllMin": 3,
+    "energyReserve": 10,
+    "maxWaterPerCycle": 10,
+    "unlockPlots": false,
+    "sowEmpty": true
+  }
+}

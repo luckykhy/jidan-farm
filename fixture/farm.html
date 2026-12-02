@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>农场 · 本地夹具</title>
+<style>
+  body{font-family:system-ui;margin:24px;background:#f6f7f2;color:#222}
+  .bar{height:6px;background:#ddd;width:80px;display:inline-block;vertical-align:middle}
+  .bar>span{display:block;height:100%;background:#4a4}
+  .plot{display:inline-block;width:210px;border:1px solid #ccc;background:#fff;padding:10px;margin:6px;border-radius:8px;vertical-align:top}
+  button{margin:2px 2px 2px 0;padding:2px 8px}
+  .weed{color:#0a0}.pest{color:#c00}
+  .shop-item,.seed-item{border:1px solid #ddd;padding:6px;margin:4px;display:inline-block;background:#fff}
+</style></head>
+<body>
+<h2>本地农场夹具（不是线上游戏，仅用于验证机器人）</h2>
+<div>金币 <b id="coins">0</b> · 水 <b id="water">0</b> · 天气 <b id="weather">晴</b>
+  <button id="daily-claim">每日签到 +20</button></div>
+<div id="plots"></div>
+<h3>仓库（种子）</h3><div id="seeds"></div>
+<h3>商店</h3><div id="shop"></div>
+<script>
+const CROPS = { '白菜': {grow:6, value:12, seedPrice:5}, '萝卜': {grow:4, value:26, seedPrice:12}, '南瓜': {grow:2.5, value:70, seedPrice:30} };
+const qs = new URLSearchParams(location.search);
+const TICK = Number(qs.get('tick') || 1000);      // 一个「游戏分钟」的真实毫秒数，测试时可调小
+const KEY = 'farm-save';
+if (qs.get('reset')) localStorage.removeItem(KEY);   // 验证用：?reset=1 从初始档开跑
+
+let S = JSON.parse(localStorage.getItem(KEY) || 'null') || {
+  coins: 60, water: 50, claimed: false,
+  seeds: { '白菜': 4, '萝卜': 2, '南瓜': 0 },
+  plots: Array.from({length: 6}, (_, i) => ({ id: 'p' + (i + 1), crop: null, stage: 'empty', progress: 0, moisture: 60, weeds: 0, pests: 0 })),
+};
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));   // 整包存档，和线上一个路子
+
+function tick() {
+  for (const p of S.plots) {
+    p.moisture = Math.max(0, p.moisture - 0.9);
+    if (p.stage === 'growing') {
+      if (p.moisture > 15) p.progress = Math.min(100, p.progress + (CROPS[p.crop]?.grow ?? 3));
+      if (p.progress >= 100) p.stage = 'mature';
+    }
+    if (p.stage !== 'empty' && Math.random() < 0.05) p.weeds = Math.min(3, p.weeds + 1);
+    if (p.stage !== 'empty' && Math.random() < 0.04) p.pests = Math.min(3, p.pests + 1);
+    if (p.moisture === 0 && p.stage === 'growing' && Math.random() < 0.25) p.stage = 'withered';
+  }
+  S.water = Math.min(99, S.water + 1);
+  save(); render();
+}
+
+function render() {
+  coins.textContent = S.coins; water.textContent = S.water;
+  document.getElementById('daily-claim').disabled = !!S.claimed;
+  plots.innerHTML = S.plots.map(p => `
+    <div class="plot" data-plot="${p.id}" data-stage="${p.stage}">
+      <div class="crop">${p.crop || '（空地）'}</div>
+      <div>水分 <span class="moisture">${Math.round(p.moisture)}</span>%
+           <span class="bar"><span style="width:${p.progress}%"></span></span></div>
+      <div>${'<b class="weed">草</b>'.repeat(p.weeds)}${'<b class="pest">虫</b>'.repeat(p.pests)}</div>
+      <button data-act="water">浇水</button><button data-act="weed">除草</button>
+      <button data-act="pest">除虫</button><button data-act="harvest" ${p.stage==='mature'?'':'disabled'}>收获</button>
+      <button data-act="sow" ${p.stage==='empty'?'':'disabled'}>播种</button>
+      <button data-act="clear" ${p.stage==='withered'?'':'disabled'}>清理</button>
+    </div>`).join('');
+  seeds.innerHTML = Object.entries(S.seeds).map(([n, q]) => `
+    <div class="seed-item" data-name="${n}"><span class="name">${n}</span> ×<span class="qty">${q}</span>
+      价 <span class="value">${CROPS[n].value}</span>
+      <input name="qty" type="number" value="1" min="1" style="width:44px"><button data-act="sell">卖种子</button></div>`).join('');
+  shop.innerHTML = Object.entries(CROPS).map(([n, c]) => `
+    <div class="shop-item" data-name="${n}" data-kind="seed"><span class="name">${n}种子</span>
+      价 <span class="price">${c.seedPrice}</span> 库存 <span class="stock">20</span>
+      <input name="qty" type="number" value="1" min="1" style="width:44px"><button data-act="buy">买</button></div>`).join('');
+}
+
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('button'); if (!btn) return;
+  const act = btn.dataset.act;
+  const plotEl = btn.closest('.plot'); const p = plotEl && S.plots.find(x => x.id === plotEl.dataset.plot);
+  if (act === 'water' && p && S.water > 0) { p.moisture = 100; S.water--; }
+  if (act === 'weed' && p) p.weeds = 0;
+  if (act === 'pest' && p) p.pests = 0;
+  if (act === 'harvest' && p && p.stage === 'mature') { S.coins += CROPS[p.crop].value; p.stage='empty'; p.crop=null; p.progress=0; }
+  if (act === 'clear' && p && p.stage === 'withered') { p.stage='empty'; p.crop=null; p.progress=0; }
+  if (act === 'sow' && p && p.stage === 'empty') {
+    const pick = btn.dataset.seed || Object.entries(S.seeds).sort((a,b)=>CROPS[b[0]].value-CROPS[a[0]].value).find(([,q])=>q>0)?.[0];
+    if (pick && S.seeds[pick] > 0) { S.seeds[pick]--; p.crop = pick; p.stage = 'growing'; p.progress = 0; }
+  }
+  if (act === 'sell') { const el = btn.closest('.seed-item'); const n = el.dataset.name;
+    const q = Math.min(Number(el.querySelector('input').value)||1, S.seeds[n]); if (q>0){S.seeds[n]-=q;S.coins+=Math.round(CROPS[n].value*0.4)*q;} }
+  if (act === 'buy') { const el = btn.closest('.shop-item'); const n = el.dataset.name.replace('种子','');
+    const q = Number(el.querySelector('input').value)||1; const cost = CROPS[n].seedPrice*q;
+    if (S.coins>=cost){S.coins-=cost;S.seeds[n]=(S.seeds[n]||0)+q;} }
+  if (btn.id === 'daily-claim' && !S.claimed) { S.claimed = true; S.coins += 20; }
+  save(); render();
+});
+
+render(); setInterval(tick, TICK);
+</script></body></html>

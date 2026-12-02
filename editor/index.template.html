@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>农场修改器 · 安装与使用</title>
+<style>
+  :root{
+    --bg:#0b1220; --card:#111a2c; --card2:#0e1626; --line:#1f2b40;
+    --txt:#e5e7eb; --sub:#9ca3af; --dim:#6b7280;
+    --amber:#f59e0b; --amber2:#d97706; --green:#34d399; --red:#f87171;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 500px at 80% -10%, rgba(245,158,11,.08), transparent 60%),
+      radial-gradient(900px 400px at 10% 110%, rgba(52,211,153,.06), transparent 60%),
+      var(--bg);
+    color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+    min-height:100vh;padding:48px 20px 64px;
+  }
+  .wrap{max-width:860px;margin:0 auto}
+  .logo{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .logo .ico{font-size:40px;filter:drop-shadow(0 4px 12px rgba(245,158,11,.4))}
+  h1{font-size:26px;font-weight:700;letter-spacing:.01em}
+  .tag{display:inline-block;margin-left:10px;font-size:11px;font-weight:600;color:var(--amber);
+    border:1px solid rgba(245,158,11,.4);border-radius:999px;padding:2px 10px;vertical-align:middle}
+  .sub{color:var(--sub);font-size:14px;margin:6px 0 34px;line-height:1.7}
+  .sub code{background:#0a0f1a;border:1px solid var(--line);border-radius:6px;padding:1px 7px;
+    font-family:Consolas,monospace;font-size:12.5px;color:#fbbf24}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:18px}
+  .card h2{font-size:16px;font-weight:650;display:flex;align-items:center;gap:9px;margin-bottom:12px}
+  .step-no{width:24px;height:24px;border-radius:8px;background:var(--amber2);color:#fff;font-size:13px;
+    display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:0 0 24px}
+  .card p{color:var(--sub);font-size:13.5px;line-height:1.9}
+  .card p b{color:var(--txt);font-weight:600}
+  .card p code{background:#0a0f1a;border:1px solid var(--line);border-radius:6px;padding:1px 7px;
+    font-family:Consolas,monospace;font-size:12.5px;color:#fbbf24}
+  .btn-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  button.act{
+    all:unset;cursor:pointer;background:var(--amber2);color:#fff;font-weight:600;font-size:13.5px;
+    padding:10px 18px;border-radius:10px;transition:background .15s, transform .1s;
+  }
+  button.act:hover{background:var(--amber)}
+  button.act:active{transform:scale(.97)}
+  button.act.ghost{background:transparent;border:1px solid var(--line);color:var(--sub);font-weight:500}
+  button.act.ghost:hover{border-color:var(--amber);color:var(--amber);background:rgba(245,158,11,.06)}
+  .drag{
+    all:unset;cursor:grab;display:inline-flex;align-items:center;gap:8px;
+    background:linear-gradient(135deg,#b45309,#d97706);color:#fff;font-weight:650;font-size:14px;
+    padding:11px 20px;border-radius:10px;box-shadow:0 6px 20px rgba(217,119,6,.35);
+    border:1px dashed rgba(255,255,255,.5);
+  }
+  .drag:active{cursor:grabbing}
+  .arrow{color:var(--dim);font-size:15px;margin:0 2px}
+  .feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:6px}
+  .feat{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:11px 13px;
+    font-size:13px;color:var(--sub);display:flex;gap:9px;align-items:flex-start;line-height:1.55}
+  .feat b{color:var(--txt);font-weight:600;display:block}
+  .feat .em{font-size:17px;flex:0 0 auto}
+  .warn{border-color:rgba(248,113,113,.35)}
+  .warn h2 .step-no{background:var(--red)}
+  .warn p{color:#fca5a5}
+  .warn p b{color:#fff}
+  pre.snippet{
+    background:#0a0f1a;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;
+    font-family:Consolas,monospace;font-size:12px;color:#93c5fd;overflow-x:auto;line-height:1.7
+  }
+  footer{text-align:center;color:var(--dim);font-size:12px;margin-top:30px;line-height:1.8}
+  a{color:#fbbf24;text-decoration:none}
+  a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="logo">
+    <span class="ico">🛠️</span>
+    <h1>农场物语 · 存档修改器<span class="tag">本地调试工具</span></h1>
+  </div>
+  <p class="sub">
+    一个注入式图形面板：在游戏页面运行后，可以直接修改<b>软币、经验、体力、积分、背包、地块</b>等所有存档数据，
+    改完自动写盘并同步到服务器云存档。<br>
+    游戏地址：<a href="https://101.42.5.199:3012/farm" target="_blank" rel="noopener">https://101.42.5.199:3012/farm</a>
+  </p>
+
+  <div class="card">
+    <h2><span class="step-no">1</span>自动弹出（推荐日常使用）</h2>
+    <p>
+      装一次，以后<b>只要打开农场页，面板就自动弹出</b>，不用碰 F12。二选一：<br>
+      <b>A. 浏览器扩展（免插件）</b>：地址栏打开 <code>chrome://extensions</code>（Edge 是 <code>edge://extensions</code>，Quark 是 <code>quark://extensions</code>）
+      → 打开右上角<b>开发者模式</b> → 点「<b>加载已解压的扩展程序</b>」→ 选择项目里的 <code>editor/auto-extension</code> 文件夹 → 完成。<br>
+      <b>B. Tampermonkey 油猴脚本</b>：装好 Tampermonkey 扩展 → 新建脚本 → 把项目里的 <code>editor/farm-editor.user.js</code> 内容粘贴保存。
+    </p>
+    <div class="btn-row">
+      <button class="act ghost" id="copyUserjs">复制油猴脚本内容</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step-no">2</span>控制台运行</h2>
+    <p>
+      打开农场页面 → 按 <b>F12</b> 打开开发者工具 → 切到 <b>Console（控制台）</b> →
+      点下面按钮复制代码 → 回到页面粘贴并回车。<br>
+      <b>Chrome / Edge 首次粘贴</b>会要求先手动输入 <code>allow pasting</code>，输入后再粘贴即可。
+    </p>
+    <div class="btn-row">
+      <button class="act" id="copyConsole">📋 复制控制台代码</button>
+      <button class="act ghost" id="copyBookmark">复制书签 URL</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step-no">3</span>做成书签（一键呼出）</h2>
+    <p>按住下面这个按钮，<b>拖到浏览器的书签栏</b>。以后在农场页面点一下书签，面板就会弹出；再点一次收起。</p>
+    <div class="btn-row" style="align-items:center">
+      <a id="bm" class="drag" href="#" draggable="true">🛠️ 农场修改器</a>
+      <span class="arrow">⬅ 拖我到书签栏</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step-no">4</span>常驻面板（可选）</h2>
+    <p>
+      想让面板永久出现在游戏里：把项目里的 <code>editor/panel.js</code> 上传到服务器的 <code>farm-app/js/</code> 目录，
+      然后在 <code>farm-app/index.html</code> 的 <code>&lt;/body&gt;</code> 前加一行：
+    </p>
+    <pre class="snippet">&lt;script src="js/panel.js"&gt;&lt;/script&gt;</pre>
+    <p style="margin-top:8px">建议只在开发/测试环境使用，正式上线前移除。</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="step-no">✦</span>面板功能</h2>
+    <div class="feats">
+      <div class="feat"><span class="em">🪙</span><span><b>数值修改</b>软币 / 经验 / 等级 / 体力 / 积分 / 解锁地块数</span></div>
+      <div class="feat"><span class="em">⚡</span><span><b>快捷操作</b>软币+10万 · 体力拉满 · 解锁全部地块 · 全部浇透 · 清草除虫 · 全部催熟</span></div>
+      <div class="feat"><span class="em">🎒</span><span><b>背包编辑</b>改数量、增删物品，种子/作物/道具/肥料下拉可选</span></div>
+      <div class="feat"><span class="em">📦</span><span><b>存档管理</b>导出 JSON（自动下载+复制）· 导入 JSON · 立即上传云端 · 清档重来</span></div>
+    </div>
+  </div>
+
+  <div class="card warn">
+    <h2><span class="step-no">!</span>注意事项</h2>
+    <p>
+      <b>1.</b> 不要直接在控制台改 localStorage 再刷新——游戏每 5 秒自动用内存数据覆盖本地存档，改了也会被冲掉。面板改的是运行中的内存状态（<code>FARM.state</code>），这才是可靠的做法。<br>
+      <b>2.</b> 面板里的「积分」只是游戏内记录，论坛账号的真实积分以服务器为准。<br>
+      <b>3.</b> 改动会自动同步到服务器云存档（<code>/farm/api/state</code>），换浏览器、换设备也生效。大改动前建议先「导出 JSON」备份。<br>
+      <b>4.</b> 页面刷新后面板会消失，重新运行一次即可；存档数据不受影响。
+    </p>
+  </div>
+
+  <footer>农场修改器 v1.0 · 仅用于自己游戏的本地开发调试</footer>
+</div>
+
+<!-- 面板完整源码（复制 / 书签都从这里取） -->
+<script type="text/plain" id="panel-src">/*__PANEL_SRC__*/</script>
+
+<script>
+  (function () {
+    var src = document.getElementById('panel-src').textContent.trim();
+
+    // 书签链接：javascript: 协议 + URI 编码后的面板代码
+    var bm = document.getElementById('bm');
+    bm.href = 'javascript:' + encodeURIComponent(src);
+
+    function copyText(text, tip) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { flash(tip); },
+                                                 function () { fallback(text, tip); });
+      } else fallback(text, tip);
+    }
+    function fallback(text, tip) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); flash(tip); }
+      catch (e) { flash('复制失败，请手动选择文本复制'); }
+      ta.remove();
+    }
+    function flash(msg) {
+      var t = document.createElement('div');
+      t.textContent = msg;
+      t.style.cssText = 'position:fixed;left:50%;bottom:36px;transform:translateX(-50%);' +
+        'background:#111827;border:1px solid #f59e0b;color:#f9fafb;padding:10px 18px;' +
+        'border-radius:10px;font-size:13.5px;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.5)';
+      document.body.appendChild(t);
+      setTimeout(function () { t.remove(); }, 1800);
+    }
+
+    document.getElementById('copyConsole').addEventListener('click', function () {
+      copyText(src, '控制台代码已复制 ✓ 去游戏页面 F12 粘贴吧');
+    });
+    document.getElementById('copyUserjs').addEventListener('click', function () {
+      var header = '// ==UserScript==\n// @name         农场修改器（鸡蛋社区调试）\n' +
+        '// @namespace    local-devtools\n// @version      1.0\n' +
+        '// @match        https://101.42.5.199:3012/farm\n' +
+        '// @match        https://101.42.5.199:3012/farm/\n' +
+        '// @run-at       document-idle\n// @grant        none\n// ==/UserScript==\n\n';
+      copyText(header + src, '油猴脚本已复制 ✓ 粘进 Tampermonkey 新建脚本保存');
+    });
+    document.getElementById('copyBookmark').addEventListener('click', function () {
+      copyText(bm.href, '书签 URL 已复制 ✓ 新建书签粘贴为网址即可');
+    });
+  })();
+</script>
+</body>
+</html>
